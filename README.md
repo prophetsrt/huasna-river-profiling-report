@@ -10,3 +10,5 @@ Pulse routing uses length-based coefficient α = 0.0004 h/m (effective travel ti
 
 Data: USGS 11137900, Iowa Mesonet SBP.  
 Spatial processing: ArcGIS Pro → QGIS. Analysis: R.
+
+This storm pulse study is a part of the watershed profiling study of the Huasna River.
