@@ -16,5 +16,3 @@ This storm pulse study is a part of the watershed profiling study of the Huasna 
 Project DOI: 
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646822.svg)](https://doi.org/10.5281/zenodo.25646822)
-
-https://doi.org/10.5281/zenodo.25646822
