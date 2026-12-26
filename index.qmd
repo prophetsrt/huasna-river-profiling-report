@@ -1,0 +1,61 @@
+---
+title: "Storm Pulse Through a Synthetic Watershed"
+subtitle: "Huasna River, San Luis Obispo County, California"
+author: "Stefan R. Tan"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    html-math-method: mathjax
+execute:
+  echo: false
+  warning: false
+---
+
+## Study Event
+
+The event examined here is the December 2010 winter storm that affected the Huasna River watershed in San Luis Obispo County, California. The core precipitation period runs from 18 December 2010 06:26 to 19 December 2010 18:56 (Pacific Time), with a short pre- and post-storm buffer retained for context.
+
+## Data Sources and Summary Methodology
+
+Discharge data were obtained from USGS Water Data (gage 11137900) via the `dataRetrieval` package. Precipitation data were obtained from the Iowa Environmental Mesonet / California ASOS record for station SBP.  
+
+Initial synthetic stream-network generation was performed in ArcGIS Pro. Because ArcGIS Pro was later unavailable due to library closure, all subsequent spatial inspection, attribute assembly (including Strahler order), length calculation, and export were completed in QGIS. All time-series processing, effective-precipitation calculation, network routing, and animation were performed in RStudio. Coding and methodological assistance was provided by SpaceXSI Grok 4.5–4.7. Watershed delineation was conducted through USGS StreamStats.
+
+## Effective Precipitation
+
+Effective precipitation (rainfall excess) was calculated with a single basin-wide runoff coefficient:
+
+$$effective\ precipitation\ (mm) = 0.0865 \times precip_{mm}$$
+
+The coefficient 0.0865 is the ratio of total discharge volume (converted to depth over the 268.6 km² basin) to total precipitation depth for the event window. It is a calculated quantity, not an independently observed precipitation series.
+
+## Length-Based Pulse Routing
+
+Pulse propagation uses a simple length-based effective travel-time model:
+
+$$reach\ travel\ time\ (h) = 0.0004 \times length_{m}$$
+
+Cumulative travel time at each junction is the maximum of the upstream cumulative times plus the current reach’s own travel time. The coefficient $\alpha = 0.0004$ h m$^{-1}$ is an assumed effective parameter; it does not represent a measured physical flow velocity.
+
+## Animation Results
+
+The animation below shows three synchronized panels driven by the same hourly time index: (1) the synthetic network with the lagged effective-precipitation pulse highlighted, (2) the observed discharge hydrograph, and (3) the hourly precipitation bars. (4) Lastly, a small map indicator is included to show the location of the watershed relative to California.
+
+[View storm-pulse animation](data_out/storm_animation_v2.gif)
+
+## Assumptions and Limitations
+
+- The watershed contains notable drainage area upstream of the first major dam; no field survey of channel geometry was conducted, so reach-scale hydraulic details remain unknown.  
+- Only one storm and one gage-delineated basin were analyzed.  
+- Effective precipitation uses a constant basin-wide runoff coefficient and does not account for spatially variable infiltration, interception, or baseflow separation.  
+- Travel times are effective and length-based; physical velocity and reach-scale discharge were not calculated.  
+- A small number of precipitation timestamps failed to parse and were excluded; one precipitation value remains missing and was left as NA.
+
+## Software and Data
+
+- ArcGIS Pro 3.7 (initial network generation)  
+- QGIS 4.4.0 (subsequent spatial processing and export)  
+- RStudio (September–November 2026 builds) with packages including `sf`, `dplyr`, `lubridate`, `ggplot2`, `igraph`, and `gifski`  
+- Coding and other assistance: SpaceXSI Grok 4.5–4.7  
+- Data sources: USGS Water Data and StreamStats, and Iowa Environmental Mesonet / CA ASOS (details above)
